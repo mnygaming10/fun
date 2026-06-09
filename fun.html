@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 Gift Box Surprise 🎁</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    min-height:100vh;
+    margin:0;
+    padding-top:50px;
+}
+
+.container{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+button{
+    padding:15px 25px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#giftResult{
+    margin-top:25px;
+    font-size:28px;
+    font-weight:bold;
+    color:#ff4d6d;
+    min-height:50px;
+}
+
+#message{
+    margin-top:15px;
+    font-size:20px;
+}
+
+.heart{
+    position:fixed;
+    font-size:25px;
+    animation:float 4s linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-500px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎁 Pick A Gift Box 🎁</h1>
+
+<p id="message">
+Choose a gift box and discover your surprise!
+</p>
+
+<button onclick="gift()">🎁 Box 1</button>
+<button onclick="gift()">🎁 Box 2</button>
+<button onclick="gift()">🎁 Box 3</button>
+
+<div id="giftResult"></div>
+
+</div>
+
+<script>
+
+function gift(){
+
+    const gifts = [
+        "🍫 Chocolate Date",
+        "🥟 Momo Night",
+        "☕ Coffee Treat",
+        "🌹 Kiss",
+        "💖 Unlimited Hugs",
+        "🍕 Pizza Party",
+     
+    ];
+
+    const selectedGift =
+        gifts[Math.floor(Math.random() * gifts.length)];
+
+    document.getElementById("giftResult").innerHTML =
+        "You Won: " + selectedGift;
+
+    createHearts();
+}
+
+function createHearts(){
+
+    for(let i=0;i<15;i++){
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        heart.style.left =
+            Math.random() * window.innerWidth + "px";
+
+        heart.style.top =
+            window.innerHeight + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        },4000);
+    }
+}
+
+</script>
+
+</body>
+</html>
